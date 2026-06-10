@@ -1,19 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class AccountController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= REGISTER =================
 
@@ -27,44 +23,75 @@ namespace InsuranceManagementSystem.Controllers
             string FullName,
             string Email,
             string Password,
+            string ConfirmPassword,
             string MobileNo,
             string Address)
         {
             try
             {
-                if (string.IsNullOrEmpty(FullName))
+                if (string.IsNullOrWhiteSpace(FullName))
                 {
-                    ViewBag.Error = "Full Name Required";
+                    ViewBag.Error = "Full Name is required";
                     return View();
                 }
 
-                if (string.IsNullOrEmpty(Email))
+                if (string.IsNullOrWhiteSpace(Email))
                 {
-                    ViewBag.Error = "Email Required";
+                    ViewBag.Error = "Email is required";
                     return View();
                 }
 
-                if (string.IsNullOrEmpty(Password))
+                if (string.IsNullOrWhiteSpace(Password))
                 {
-                    ViewBag.Error = "Password Required";
+                    ViewBag.Error = "Password is required";
                     return View();
                 }
 
-                SqlCommand cmd =
-                    new SqlCommand("sp_RegisterUser", con);
+                if (Password != ConfirmPassword)
+                {
+                    ViewBag.Error = "Passwords do not match";
+                    return View();
+                }
 
-                cmd.CommandType =
-                    CommandType.StoredProcedure;
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    // Check email already exists
+                    string checkQuery =
+                        "SELECT COUNT(*) FROM Users WHERE Email=@Email";
 
-                cmd.Parameters.AddWithValue("@FullName", FullName);
-                cmd.Parameters.AddWithValue("@Email", Email);
-                cmd.Parameters.AddWithValue("@Password", Password);
-                cmd.Parameters.AddWithValue("@MobileNo", MobileNo);
-                cmd.Parameters.AddWithValue("@Address", Address);
+                    SqlCommand checkCmd =
+                        new SqlCommand(checkQuery, con);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    checkCmd.Parameters.AddWithValue("@Email", Email);
+
+                    con.Open();
+
+                    int count =
+                        Convert.ToInt32(checkCmd.ExecuteScalar());
+
+                    if (count > 0)
+                    {
+                        ViewBag.Error = "Email already exists";
+                        return View();
+                    }
+
+                    con.Close();
+
+                    SqlCommand cmd =
+                        new SqlCommand("sp_RegisterUser", con);
+
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@FullName", FullName);
+                    cmd.Parameters.AddWithValue("@Email", Email);
+                    cmd.Parameters.AddWithValue("@Password", Password);
+                    cmd.Parameters.AddWithValue("@MobileNo", MobileNo);
+                    cmd.Parameters.AddWithValue("@Address", Address);
+
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
 
                 TempData["Success"] =
                     "Registration Successful";
@@ -74,9 +101,8 @@ namespace InsuranceManagementSystem.Controllers
             catch (Exception ex)
             {
                 ViewBag.Error = ex.Message;
+                return View();
             }
-
-            return View();
         }
 
         // ================= LOGIN =================
@@ -93,39 +119,54 @@ namespace InsuranceManagementSystem.Controllers
         {
             try
             {
-                SqlCommand cmd =
-                    new SqlCommand("sp_LoginUser", con);
-
-                cmd.CommandType =
-                    CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@Email", Email);
-                cmd.Parameters.AddWithValue("@Password", Password);
-
-                con.Open();
-
-                SqlDataReader dr =
-                    cmd.ExecuteReader();
-
-                if (dr.Read())
+                if (string.IsNullOrWhiteSpace(Email))
                 {
-                    Session["UserId"] =
-                        dr["UserId"].ToString();
-
-                    Session["UserName"] =
-                        dr["FullName"].ToString();
-
-                    con.Close();
-
-                    return RedirectToAction(
-                        "Dashboard",
-                        "User");
+                    ViewBag.Error = "Email is required";
+                    return View();
                 }
 
-                con.Close();
+                if (string.IsNullOrWhiteSpace(Password))
+                {
+                    ViewBag.Error = "Password is required";
+                    return View();
+                }
 
-                ViewBag.Error =
-                    "Invalid Email or Password";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd =
+                        new SqlCommand("sp_LoginUser", con);
+
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@Email", Email);
+                    cmd.Parameters.AddWithValue("@Password", Password);
+
+                    con.Open();
+
+                    SqlDataReader dr =
+                        cmd.ExecuteReader();
+
+                    if (dr.Read())
+                    {
+                        Session["UserId"] =
+                            dr["UserId"].ToString();
+
+                        Session["UserName"] =
+                            dr["FullName"].ToString();
+
+                        Session["Email"] =
+                            dr["Email"].ToString();
+
+                        return RedirectToAction(
+                            "Dashboard",
+                            "User");
+                    }
+
+                    ViewBag.Error =
+                        "Invalid Email or Password";
+                }
             }
             catch (Exception ex)
             {
@@ -156,7 +197,7 @@ namespace InsuranceManagementSystem.Controllers
         public ActionResult ForgotPassword(string Email)
         {
             ViewBag.Message =
-                "Reset Password Link Sent";
+                "Reset Password link sent successfully";
 
             return View();
         }
@@ -171,27 +212,54 @@ namespace InsuranceManagementSystem.Controllers
         [HttpPost]
         public ActionResult ResetPassword(
             string Email,
-            string NewPassword)
+            string NewPassword,
+            string ConfirmPassword)
         {
             try
             {
-                string query =
-                    "UPDATE Users SET Password=@Password WHERE Email=@Email";
+                if (NewPassword != ConfirmPassword)
+                {
+                    ViewBag.Error =
+                        "Passwords do not match";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    return View();
+                }
 
-                cmd.Parameters.AddWithValue(
-                    "@Password",
-                    NewPassword);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"UPDATE Users
+                          SET Password=@Password
+                          WHERE Email=@Email";
 
-                cmd.Parameters.AddWithValue(
-                    "@Email",
-                    Email);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    cmd.Parameters.AddWithValue(
+                        "@Password",
+                        NewPassword);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Email",
+                        Email);
+
+                    con.Open();
+
+                    int rows =
+                        cmd.ExecuteNonQuery();
+
+                    if (rows == 0)
+                    {
+                        ViewBag.Error =
+                            "Email not found";
+
+                        return View();
+                    }
+                }
+
+                TempData["Success"] =
+                    "Password reset successful";
 
                 return RedirectToAction("Login");
             }
@@ -207,23 +275,26 @@ namespace InsuranceManagementSystem.Controllers
 
         public JsonResult CheckEmailExists(string Email)
         {
-            string query =
-                "SELECT COUNT(*) FROM Users WHERE Email=@Email";
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                string query =
+                    "SELECT COUNT(*) FROM Users WHERE Email=@Email";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                SqlCommand cmd =
+                    new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue("@Email", Email);
+                cmd.Parameters.AddWithValue("@Email", Email);
 
-            con.Open();
+                con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                int count =
+                    Convert.ToInt32(cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count == 0,
-                JsonRequestBehavior.AllowGet);
+                return Json(
+                    count == 0,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }

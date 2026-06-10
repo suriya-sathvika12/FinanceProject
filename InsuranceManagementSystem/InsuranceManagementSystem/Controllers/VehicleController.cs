@@ -1,29 +1,28 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class VehicleController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= ADD VEHICLE =================
 
         public ActionResult AddVehicle()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             return View();
         }
 
         [HttpPost]
         public ActionResult AddVehicle(
-            int UserId,
             string VehicleType,
             string RegistrationNumber,
             string VehicleModel,
@@ -32,40 +31,135 @@ namespace InsuranceManagementSystem.Controllers
             string EngineNumber,
             string ChassisNumber)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
-                string query = @"INSERT INTO Vehicles
-                                (UserId,VehicleType,RegistrationNumber,
-                                 VehicleModel,Manufacturer,
-                                 ManufactureYear,EngineNumber,
-                                 ChassisNumber)
-                                 VALUES
-                                (@UserId,@VehicleType,@RegistrationNumber,
-                                 @VehicleModel,@Manufacturer,
-                                 @ManufactureYear,@EngineNumber,
-                                 @ChassisNumber)";
+                int userId =
+                    Convert.ToInt32(Session["UserId"]);
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                if (string.IsNullOrWhiteSpace(VehicleType))
+                {
+                    ViewBag.Error = "Vehicle Type Required";
+                    return View();
+                }
 
-                cmd.Parameters.AddWithValue("@UserId", UserId);
-                cmd.Parameters.AddWithValue("@VehicleType", VehicleType);
-                cmd.Parameters.AddWithValue("@RegistrationNumber", RegistrationNumber);
-                cmd.Parameters.AddWithValue("@VehicleModel", VehicleModel);
-                cmd.Parameters.AddWithValue("@Manufacturer", Manufacturer);
-                cmd.Parameters.AddWithValue("@ManufactureYear", ManufactureYear);
-                cmd.Parameters.AddWithValue("@EngineNumber", EngineNumber);
-                cmd.Parameters.AddWithValue("@ChassisNumber", ChassisNumber);
+                if (string.IsNullOrWhiteSpace(RegistrationNumber))
+                {
+                    ViewBag.Error = "Registration Number Required";
+                    return View();
+                }
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                if (string.IsNullOrWhiteSpace(VehicleModel))
+                {
+                    ViewBag.Error = "Vehicle Model Required";
+                    return View();
+                }
 
-                return RedirectToAction("VehicleDetails");
+                if (string.IsNullOrWhiteSpace(Manufacturer))
+                {
+                    ViewBag.Error = "Manufacturer Required";
+                    return View();
+                }
+
+                if (ManufactureYear <= 0 ||
+                    ManufactureYear > DateTime.Now.Year)
+                {
+                    ViewBag.Error = "Invalid Manufacture Year";
+                    return View();
+                }
+
+                if (string.IsNullOrWhiteSpace(EngineNumber))
+                {
+                    ViewBag.Error = "Engine Number Required";
+                    return View();
+                }
+
+                if (string.IsNullOrWhiteSpace(ChassisNumber))
+                {
+                    ViewBag.Error = "Chassis Number Required";
+                    return View();
+                }
+
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        INSERT INTO Vehicles
+                        (
+                            UserId,
+                            VehicleType,
+                            RegistrationNumber,
+                            VehicleModel,
+                            Manufacturer,
+                            ManufactureYear,
+                            EngineNumber,
+                            ChassisNumber
+                        )
+                        VALUES
+                        (
+                            @UserId,
+                            @VehicleType,
+                            @RegistrationNumber,
+                            @VehicleModel,
+                            @Manufacturer,
+                            @ManufactureYear,
+                            @EngineNumber,
+                            @ChassisNumber
+                        )";
+
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
+
+                    cmd.Parameters.AddWithValue(
+                        "@UserId",
+                        userId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleType",
+                        VehicleType);
+
+                    cmd.Parameters.AddWithValue(
+                        "@RegistrationNumber",
+                        RegistrationNumber);
+
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleModel",
+                        VehicleModel);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Manufacturer",
+                        Manufacturer);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ManufactureYear",
+                        ManufactureYear);
+
+                    cmd.Parameters.AddWithValue(
+                        "@EngineNumber",
+                        EngineNumber);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ChassisNumber",
+                        ChassisNumber);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+                }
+
+                TempData["Success"] =
+                    "Vehicle Added Successfully";
+
+                return RedirectToAction(
+                    "MyPolicies",
+                    "User");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
@@ -75,20 +169,40 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult VehicleDetails(int id)
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query =
-                "SELECT * FROM Vehicles WHERE VehicleId=@VehicleId";
+            DataTable dt =
+                new DataTable();
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT *
+                          FROM Vehicles
+                          WHERE VehicleId=@VehicleId";
 
-            cmd.Parameters.AddWithValue("@VehicleId", id);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(cmd);
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        id);
 
-            da.Fill(dt);
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }
@@ -97,20 +211,40 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult EditVehicle(int id)
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query =
-                "SELECT * FROM Vehicles WHERE VehicleId=@VehicleId";
+            DataTable dt =
+                new DataTable();
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT *
+                          FROM Vehicles
+                          WHERE VehicleId=@VehicleId";
 
-            cmd.Parameters.AddWithValue("@VehicleId", id);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(cmd);
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        id);
 
-            da.Fill(dt);
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }
@@ -126,40 +260,76 @@ namespace InsuranceManagementSystem.Controllers
             string EngineNumber,
             string ChassisNumber)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
-                string query = @"UPDATE Vehicles
-                                 SET VehicleType=@VehicleType,
-                                     RegistrationNumber=@RegistrationNumber,
-                                     VehicleModel=@VehicleModel,
-                                     Manufacturer=@Manufacturer,
-                                     ManufactureYear=@ManufactureYear,
-                                     EngineNumber=@EngineNumber,
-                                     ChassisNumber=@ChassisNumber
-                                 WHERE VehicleId=@VehicleId";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        UPDATE Vehicles
+                        SET VehicleType=@VehicleType,
+                            RegistrationNumber=@RegistrationNumber,
+                            VehicleModel=@VehicleModel,
+                            Manufacturer=@Manufacturer,
+                            ManufactureYear=@ManufactureYear,
+                            EngineNumber=@EngineNumber,
+                            ChassisNumber=@ChassisNumber
+                        WHERE VehicleId=@VehicleId";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue("@VehicleId", VehicleId);
-                cmd.Parameters.AddWithValue("@VehicleType", VehicleType);
-                cmd.Parameters.AddWithValue("@RegistrationNumber", RegistrationNumber);
-                cmd.Parameters.AddWithValue("@VehicleModel", VehicleModel);
-                cmd.Parameters.AddWithValue("@Manufacturer", Manufacturer);
-                cmd.Parameters.AddWithValue("@ManufactureYear", ManufactureYear);
-                cmd.Parameters.AddWithValue("@EngineNumber", EngineNumber);
-                cmd.Parameters.AddWithValue("@ChassisNumber", ChassisNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        VehicleId);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleType",
+                        VehicleType);
 
-                return RedirectToAction("VehicleDetails",
+                    cmd.Parameters.AddWithValue(
+                        "@RegistrationNumber",
+                        RegistrationNumber);
+
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleModel",
+                        VehicleModel);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Manufacturer",
+                        Manufacturer);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ManufactureYear",
+                        ManufactureYear);
+
+                    cmd.Parameters.AddWithValue(
+                        "@EngineNumber",
+                        EngineNumber);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ChassisNumber",
+                        ChassisNumber);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+                }
+
+                TempData["Success"] =
+                    "Vehicle Updated Successfully";
+
+                return RedirectToAction(
+                    "VehicleDetails",
                     new { id = VehicleId });
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
@@ -169,25 +339,41 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult DeleteVehicle(int id)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
-                string query =
-                    "DELETE FROM Vehicles WHERE VehicleId=@VehicleId";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"DELETE FROM Vehicles
+                          WHERE VehicleId=@VehicleId";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue("@VehicleId", id);
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        id);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    con.Open();
 
-                return RedirectToAction("Index", "Home");
+                    cmd.ExecuteNonQuery();
+                }
+
+                TempData["Success"] =
+                    "Vehicle Deleted Successfully";
+
+                return RedirectToAction(
+                    "Dashboard",
+                    "User");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
@@ -198,73 +384,118 @@ namespace InsuranceManagementSystem.Controllers
         public JsonResult CheckRegistrationNumber(
             string RegistrationNumber)
         {
-            string query =
-                "SELECT COUNT(*) FROM Vehicles WHERE RegistrationNumber=@RegistrationNumber";
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT COUNT(*)
+                          FROM Vehicles
+                          WHERE RegistrationNumber=@RegistrationNumber";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@RegistrationNumber",
-                RegistrationNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@RegistrationNumber",
+                        RegistrationNumber);
 
-            con.Open();
+                    con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                    int count =
+                        Convert.ToInt32(
+                            cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count == 0,
-                JsonRequestBehavior.AllowGet);
+                    return Json(
+                        count == 0,
+                        JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch
+            {
+                return Json(
+                    false,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
 
         public JsonResult CheckEngineNumber(
             string EngineNumber)
         {
-            string query =
-                "SELECT COUNT(*) FROM Vehicles WHERE EngineNumber=@EngineNumber";
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT COUNT(*)
+                          FROM Vehicles
+                          WHERE EngineNumber=@EngineNumber";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@EngineNumber",
-                EngineNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@EngineNumber",
+                        EngineNumber);
 
-            con.Open();
+                    con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                    int count =
+                        Convert.ToInt32(
+                            cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count == 0,
-                JsonRequestBehavior.AllowGet);
+                    return Json(
+                        count == 0,
+                        JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch
+            {
+                return Json(
+                    false,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
 
         public JsonResult CheckChassisNumber(
             string ChassisNumber)
         {
-            string query =
-                "SELECT COUNT(*) FROM Vehicles WHERE ChassisNumber=@ChassisNumber";
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT COUNT(*)
+                          FROM Vehicles
+                          WHERE ChassisNumber=@ChassisNumber";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@ChassisNumber",
-                ChassisNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@ChassisNumber",
+                        ChassisNumber);
 
-            con.Open();
+                    con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                    int count =
+                        Convert.ToInt32(
+                            cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count == 0,
-                JsonRequestBehavior.AllowGet);
+                    return Json(
+                        count == 0,
+                        JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch
+            {
+                return Json(
+                    false,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }

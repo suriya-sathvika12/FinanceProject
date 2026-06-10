@@ -1,22 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
+
 namespace InsuranceManagementSystem.Controllers
 {
     public class RenewalController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= RENEW POLICY =================
 
         public ActionResult RenewPolicy()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             return View();
         }
 
@@ -26,10 +27,11 @@ namespace InsuranceManagementSystem.Controllers
             DateTime NewExpiryDate,
             decimal Amount)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
-                // Policy Exists Validation
-
                 if (!PolicyExists(PolicyId))
                 {
                     ViewBag.Error =
@@ -37,8 +39,6 @@ namespace InsuranceManagementSystem.Controllers
 
                     return View();
                 }
-
-                // Policy Active Validation
 
                 if (!PolicyActive(PolicyId))
                 {
@@ -48,8 +48,6 @@ namespace InsuranceManagementSystem.Controllers
                     return View();
                 }
 
-                // Expiry Date Validation
-
                 if (NewExpiryDate <= DateTime.Now.Date)
                 {
                     ViewBag.Error =
@@ -58,37 +56,52 @@ namespace InsuranceManagementSystem.Controllers
                     return View();
                 }
 
-                SqlCommand cmd =
-                    new SqlCommand("sp_RenewPolicy", con);
+                if (Amount <= 0)
+                {
+                    ViewBag.Error =
+                        "Invalid Renewal Amount";
 
-                cmd.CommandType =
-                    CommandType.StoredProcedure;
+                    return View();
+                }
 
-                cmd.Parameters.AddWithValue(
-                    "@PolicyId",
-                    PolicyId);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd =
+                        new SqlCommand(
+                            "sp_RenewPolicy",
+                            con);
 
-                cmd.Parameters.AddWithValue(
-                    "@NewExpiryDate",
-                    NewExpiryDate);
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue(
-                    "@Amount",
-                    Amount);
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        PolicyId);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    cmd.Parameters.AddWithValue(
+                        "@NewExpiryDate",
+                        NewExpiryDate);
 
-                TempData["Success"] =
-                    "Policy Renewed Successfully";
+                    cmd.Parameters.AddWithValue(
+                        "@Amount",
+                        Amount);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+
+                    TempData["Success"] =
+                        "Policy Renewed Successfully";
+                }
 
                 return RedirectToAction(
                     "RenewalHistory");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
@@ -98,25 +111,53 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult RenewalHistory()
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query = @"
-                SELECT
-                    R.RenewalId,
-                    R.PolicyId,
-                    R.RenewalDate,
-                    R.NewExpiryDate,
-                    R.Amount,
-                    P.PolicyNumber
-                FROM Renewals R
-                INNER JOIN Policies P
-                    ON R.PolicyId = P.PolicyId
-                ORDER BY R.RenewalDate DESC";
+            DataTable dt =
+                new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(query, con);
+            try
+            {
+                int userId =
+                    Convert.ToInt32(
+                        Session["UserId"]);
 
-            da.Fill(dt);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        SELECT
+                            R.RenewalId,
+                            R.PolicyId,
+                            R.RenewalDate,
+                            R.NewExpiryDate,
+                            R.Amount,
+                            P.PolicyNumber
+                        FROM Renewals R
+                        INNER JOIN Policies P
+                            ON R.PolicyId = P.PolicyId
+                        WHERE P.UserId=@UserId
+                        ORDER BY R.RenewalDate DESC";
+
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
+
+                    cmd.Parameters.AddWithValue(
+                        "@UserId",
+                        userId);
+
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }
@@ -126,71 +167,99 @@ namespace InsuranceManagementSystem.Controllers
         public JsonResult CheckPolicyNumber(
             string PolicyNumber)
         {
-            string query =
-                "SELECT COUNT(*) FROM Policies WHERE PolicyNumber=@PolicyNumber";
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT COUNT(*)
+                          FROM Policies
+                          WHERE PolicyNumber=@PolicyNumber";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyNumber",
-                PolicyNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyNumber",
+                        PolicyNumber);
 
-            con.Open();
+                    con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                    int count =
+                        Convert.ToInt32(
+                            cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count > 0,
-                JsonRequestBehavior.AllowGet);
+                    return Json(
+                        count > 0,
+                        JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch
+            {
+                return Json(
+                    false,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
 
         // ================= HELPER METHODS =================
 
-        private bool PolicyExists(int PolicyId)
+        private bool PolicyExists(
+            int PolicyId)
         {
-            string query =
-                "SELECT COUNT(*) FROM Policies WHERE PolicyId=@PolicyId";
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                string query =
+                    @"SELECT COUNT(*)
+                      FROM Policies
+                      WHERE PolicyId=@PolicyId";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                SqlCommand cmd =
+                    new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyId",
-                PolicyId);
+                cmd.Parameters.AddWithValue(
+                    "@PolicyId",
+                    PolicyId);
 
-            con.Open();
+                con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                int count =
+                    Convert.ToInt32(
+                        cmd.ExecuteScalar());
 
-            con.Close();
-
-            return count > 0;
+                return count > 0;
+            }
         }
 
-        private bool PolicyActive(int PolicyId)
+        private bool PolicyActive(
+            int PolicyId)
         {
-            string query =
-                "SELECT COUNT(*) FROM Policies WHERE PolicyId=@PolicyId AND PolicyStatus='Active'";
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                string query =
+                    @"SELECT COUNT(*)
+                      FROM Policies
+                      WHERE PolicyId=@PolicyId
+                      AND PolicyStatus='Active'";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                SqlCommand cmd =
+                    new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyId",
-                PolicyId);
+                cmd.Parameters.AddWithValue(
+                    "@PolicyId",
+                    PolicyId);
 
-            con.Open();
+                con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                int count =
+                    Convert.ToInt32(
+                        cmd.ExecuteScalar());
 
-            con.Close();
-
-            return count > 0;
+                return count > 0;
+            }
         }
     }
 }

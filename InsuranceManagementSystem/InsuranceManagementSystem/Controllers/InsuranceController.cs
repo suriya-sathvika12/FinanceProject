@@ -1,31 +1,30 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class InsuranceController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
-        // GET
+        // ================= BUY INSURANCE =================
+
         public ActionResult BuyInsurance()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             LoadPlans();
+
             return View();
         }
 
-        // POST
         [HttpPost]
         public ActionResult BuyInsurance(
-            int UserId,
             int VehicleId,
             int PlanId,
             string PolicyType,
@@ -33,18 +32,17 @@ namespace InsuranceManagementSystem.Controllers
             DateTime EndDate,
             decimal PremiumAmount)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
-                if (UserId <= 0)
-                {
-                    ViewBag.Error = "Invalid User";
-                    LoadPlans();
-                    return View();
-                }
+                int userId =
+                    Convert.ToInt32(Session["UserId"]);
 
                 if (VehicleId <= 0)
                 {
-                    ViewBag.Error = "Invalid Vehicle";
+                    ViewBag.Error = "Please Select Vehicle";
                     LoadPlans();
                     return View();
                 }
@@ -56,150 +54,240 @@ namespace InsuranceManagementSystem.Controllers
                     return View();
                 }
 
-                if (PremiumAmount <= 0)
+                if (string.IsNullOrWhiteSpace(PolicyType))
                 {
-                    ViewBag.Error = "Invalid Premium";
+                    ViewBag.Error = "Policy Type Required";
                     LoadPlans();
                     return View();
                 }
 
-                string policyNumber =
-                    GeneratePolicyNumber();
+                if (PremiumAmount <= 0)
+                {
+                    ViewBag.Error = "Invalid Premium Amount";
+                    LoadPlans();
+                    return View();
+                }
 
-                SqlCommand cmd =
-                    new SqlCommand("sp_BuyInsurance", con);
+                if (EndDate <= StartDate)
+                {
+                    ViewBag.Error =
+                        "End Date must be greater than Start Date";
 
-                cmd.CommandType =
-                    CommandType.StoredProcedure;
+                    LoadPlans();
+                    return View();
+                }
 
-                cmd.Parameters.AddWithValue(
-                    "@PolicyNumber",
-                    policyNumber);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    // Check Vehicle Exists
 
-                cmd.Parameters.AddWithValue(
-                    "@UserId",
-                    UserId);
+                    string vehicleQuery =
+                        @"SELECT COUNT(*)
+                          FROM Vehicles
+                          WHERE VehicleId=@VehicleId";
 
-                cmd.Parameters.AddWithValue(
-                    "@VehicleId",
-                    VehicleId);
+                    SqlCommand vehicleCmd =
+                        new SqlCommand(vehicleQuery, con);
 
-                cmd.Parameters.AddWithValue(
-                    "@PlanId",
-                    PlanId);
+                    vehicleCmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        VehicleId);
 
-                cmd.Parameters.AddWithValue(
-                    "@PolicyType",
-                    PolicyType);
+                    con.Open();
 
-                cmd.Parameters.AddWithValue(
-                    "@StartDate",
-                    StartDate);
+                    int vehicleCount =
+                        Convert.ToInt32(
+                            vehicleCmd.ExecuteScalar());
 
-                cmd.Parameters.AddWithValue(
-                    "@EndDate",
-                    EndDate);
+                    con.Close();
 
-                cmd.Parameters.AddWithValue(
-                    "@PremiumAmount",
-                    PremiumAmount);
+                    if (vehicleCount == 0)
+                    {
+                        ViewBag.Error = "Invalid Vehicle";
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                        LoadPlans();
 
-                TempData["PolicyNumber"] =
-                    policyNumber;
+                        return View();
+                    }
+
+                    string policyNumber =
+                        GeneratePolicyNumber();
+
+                    SqlCommand cmd =
+                        new SqlCommand(
+                            "sp_BuyInsurance",
+                            con);
+
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyNumber",
+                        policyNumber);
+
+                    cmd.Parameters.AddWithValue(
+                        "@UserId",
+                        userId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@VehicleId",
+                        VehicleId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@PlanId",
+                        PlanId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyType",
+                        PolicyType);
+
+                    cmd.Parameters.AddWithValue(
+                        "@StartDate",
+                        StartDate);
+
+                    cmd.Parameters.AddWithValue(
+                        "@EndDate",
+                        EndDate);
+
+                    cmd.Parameters.AddWithValue(
+                        "@PremiumAmount",
+                        PremiumAmount);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+
+                    TempData["PolicyNumber"] =
+                        policyNumber;
+
+                    TempData["Success"] =
+                        "Insurance Purchased Successfully";
+                }
 
                 return RedirectToAction(
                     "PolicySuccess");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             LoadPlans();
+
             return View();
         }
 
-        // PLAN LIST
+        // ================= LOAD PLANS =================
+
         public void LoadPlans()
         {
-            DataTable dt = new DataTable();
+            DataTable dt =
+                new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(
-                    "SELECT * FROM InsurancePlans",
-                    con);
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                SqlDataAdapter da =
+                    new SqlDataAdapter(
+                        "SELECT * FROM InsurancePlans",
+                        con);
 
-            da.Fill(dt);
+                da.Fill(dt);
+            }
 
             ViewBag.PlanList = dt;
         }
 
-        // GENERATE POLICY NUMBER
+        // ================= GENERATE POLICY NUMBER =================
+
         public string GeneratePolicyNumber()
         {
             return "POL" +
-                   DateTime.Now
-                   .ToString("yyyyMMddHHmmss");
+                   DateTime.Now.ToString("yyyyMMddHHmmss");
         }
 
-        // VIEW POLICY DETAILS
+        // ================= POLICY DETAILS =================
+
         public ActionResult PolicyDetails(int id)
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query = @"
-                SELECT
-                P.PolicyId,
-                P.PolicyNumber,
-                P.PolicyType,
-                P.StartDate,
-                P.EndDate,
-                P.PremiumAmount,
-                P.PolicyStatus,
-                U.FullName,
-                V.VehicleModel,
-                I.PlanName
-                FROM Policies P
-                INNER JOIN Users U
-                    ON P.UserId = U.UserId
-                INNER JOIN Vehicles V
-                    ON P.VehicleId = V.VehicleId
-                INNER JOIN InsurancePlans I
-                    ON P.PlanId = I.PlanId
-                WHERE P.PolicyId=@PolicyId";
+            DataTable dt =
+                new DataTable();
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        SELECT
+                            P.PolicyId,
+                            P.PolicyNumber,
+                            P.PolicyType,
+                            P.StartDate,
+                            P.EndDate,
+                            P.PremiumAmount,
+                            P.PolicyStatus,
+                            U.FullName,
+                            V.VehicleModel,
+                            I.PlanName
+                        FROM Policies P
+                        INNER JOIN Users U
+                            ON P.UserId = U.UserId
+                        INNER JOIN Vehicles V
+                            ON P.VehicleId = V.VehicleId
+                        INNER JOIN InsurancePlans I
+                            ON P.PlanId = I.PlanId
+                        WHERE P.PolicyId=@PolicyId";
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyId",
-                id);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(cmd);
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        id);
 
-            da.Fill(dt);
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }
 
-        // SUCCESS PAGE
+        // ================= POLICY SUCCESS =================
+
         public ActionResult PolicySuccess()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             ViewBag.PolicyNumber =
                 TempData["PolicyNumber"];
 
             return View();
         }
 
-        // PLAN SELECTION
+        // ================= SELECT PLAN =================
+
         public ActionResult SelectPlan()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             LoadPlans();
+
             return View();
         }
     }

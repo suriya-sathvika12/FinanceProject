@@ -1,23 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class PaymentController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= MAKE PAYMENT =================
 
         public ActionResult MakePayment()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             return View();
         }
 
@@ -27,6 +27,9 @@ namespace InsuranceManagementSystem.Controllers
             decimal Amount,
             string PaymentMode)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
                 if (PolicyId <= 0)
@@ -41,111 +44,117 @@ namespace InsuranceManagementSystem.Controllers
                     return View();
                 }
 
-                string transactionId =
-                    "TXN" + DateTime.Now.ToString("yyyyMMddHHmmss");
+                if (string.IsNullOrWhiteSpace(PaymentMode))
+                {
+                    ViewBag.Error = "Select Payment Mode";
+                    return View();
+                }
 
-                string query = @"
-                    INSERT INTO Payments
-                    (
-                        PolicyId,
-                        Amount,
-                        PaymentMode,
-                        TransactionId,
-                        PaymentStatus
-                    )
-                    VALUES
-                    (
-                        @PolicyId,
-                        @Amount,
-                        @PaymentMode,
-                        @TransactionId,
-                        'Success'
-                    )";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    // Check Policy Exists
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    string policyQuery =
+                        @"SELECT COUNT(*)
+                          FROM Policies
+                          WHERE PolicyId=@PolicyId";
 
-                cmd.Parameters.AddWithValue("@PolicyId", PolicyId);
-                cmd.Parameters.AddWithValue("@Amount", Amount);
-                cmd.Parameters.AddWithValue("@PaymentMode", PaymentMode);
-                cmd.Parameters.AddWithValue("@TransactionId", transactionId);
+                    SqlCommand policyCmd =
+                        new SqlCommand(policyQuery, con);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    policyCmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        PolicyId);
 
-                TempData["TransactionId"] =
-                    transactionId;
+                    con.Open();
 
-                return RedirectToAction("PaymentSuccess");
+                    int policyCount =
+                        Convert.ToInt32(
+                            policyCmd.ExecuteScalar());
+
+                    con.Close();
+
+                    if (policyCount == 0)
+                    {
+                        ViewBag.Error =
+                            "Policy Not Found";
+
+                        return View();
+                    }
+
+                    string transactionId =
+                        "TXN" +
+                        DateTime.Now.ToString(
+                            "yyyyMMddHHmmss");
+
+                    string query = @"
+                        INSERT INTO Payments
+                        (
+                            PolicyId,
+                            Amount,
+                            PaymentMode,
+                            TransactionId,
+                            PaymentStatus
+                        )
+                        VALUES
+                        (
+                            @PolicyId,
+                            @Amount,
+                            @PaymentMode,
+                            @TransactionId,
+                            'Success'
+                        )";
+
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
+
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        PolicyId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Amount",
+                        Amount);
+
+                    cmd.Parameters.AddWithValue(
+                        "@PaymentMode",
+                        PaymentMode);
+
+                    cmd.Parameters.AddWithValue(
+                        "@TransactionId",
+                        transactionId);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+
+                    TempData["TransactionId"] =
+                        transactionId;
+
+                    TempData["Success"] =
+                        "Payment Completed Successfully";
+                }
+
+                return RedirectToAction(
+                    "PaymentSuccess");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
-        }
-
-        // ================= PROCESS PAYMENT =================
-
-        public ActionResult ProcessPayment(
-            int PolicyId,
-            decimal Amount,
-            string PaymentMode)
-        {
-            try
-            {
-                string transactionId =
-                    "TXN" + DateTime.Now.ToString("yyyyMMddHHmmss");
-
-                string query = @"
-                    INSERT INTO Payments
-                    (
-                        PolicyId,
-                        Amount,
-                        PaymentMode,
-                        TransactionId,
-                        PaymentStatus
-                    )
-                    VALUES
-                    (
-                        @PolicyId,
-                        @Amount,
-                        @PaymentMode,
-                        @TransactionId,
-                        'Success'
-                    )";
-
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue("@PolicyId", PolicyId);
-                cmd.Parameters.AddWithValue("@Amount", Amount);
-                cmd.Parameters.AddWithValue("@PaymentMode", PaymentMode);
-                cmd.Parameters.AddWithValue("@TransactionId", transactionId);
-
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                TempData["TransactionId"] =
-                    transactionId;
-
-                return RedirectToAction("PaymentSuccess");
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Error = ex.Message;
-            }
-
-            return View("MakePayment");
         }
 
         // ================= PAYMENT SUCCESS =================
 
         public ActionResult PaymentSuccess()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             ViewBag.TransactionId =
                 TempData["TransactionId"];
 
@@ -159,24 +168,54 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult PaymentHistory()
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query = @"
-                SELECT
-                PaymentId,
-                PolicyId,
-                Amount,
-                PaymentDate,
-                PaymentMode,
-                TransactionId,
-                PaymentStatus
-                FROM Payments
-                ORDER BY PaymentDate DESC";
+            DataTable dt =
+                new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(query, con);
+            try
+            {
+                int userId =
+                    Convert.ToInt32(
+                        Session["UserId"]);
 
-            da.Fill(dt);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        SELECT
+                            PM.PaymentId,
+                            PM.PolicyId,
+                            PM.Amount,
+                            PM.PaymentDate,
+                            PM.PaymentMode,
+                            PM.TransactionId,
+                            PM.PaymentStatus
+                        FROM Payments PM
+                        INNER JOIN Policies P
+                            ON PM.PolicyId = P.PolicyId
+                        WHERE P.UserId=@UserId
+                        ORDER BY PM.PaymentDate DESC";
+
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
+
+                    cmd.Parameters.AddWithValue(
+                        "@UserId",
+                        userId);
+
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }

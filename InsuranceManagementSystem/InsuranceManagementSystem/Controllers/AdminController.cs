@@ -1,18 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class AdminController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= LOGIN =================
 
@@ -22,43 +19,51 @@ namespace InsuranceManagementSystem.Controllers
         }
 
         [HttpPost]
-        public ActionResult Login(
-            string Email,
-            string Password)
+        public ActionResult Login(string Email, string Password)
         {
             try
             {
-                string query =
-                    "SELECT * FROM Admin WHERE Email=@Email AND Password=@Password";
-
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue("@Email", Email);
-                cmd.Parameters.AddWithValue("@Password", Password);
-
-                con.Open();
-
-                SqlDataReader dr =
-                    cmd.ExecuteReader();
-
-                if (dr.Read())
+                if (string.IsNullOrWhiteSpace(Email))
                 {
-                    Session["AdminId"] =
-                        dr["AdminId"].ToString();
-
-                    Session["AdminName"] =
-                        dr["AdminName"].ToString();
-
-                    con.Close();
-
-                    return RedirectToAction("Dashboard");
+                    ViewBag.Error = "Email Required";
+                    return View();
                 }
 
-                con.Close();
+                if (string.IsNullOrWhiteSpace(Password))
+                {
+                    ViewBag.Error = "Password Required";
+                    return View();
+                }
 
-                ViewBag.Error =
-                    "Invalid Login";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd =
+                        new SqlCommand(
+                            "SELECT * FROM Admin WHERE Email=@Email AND Password=@Password",
+                            con);
+
+                    cmd.Parameters.AddWithValue("@Email", Email);
+                    cmd.Parameters.AddWithValue("@Password", Password);
+
+                    con.Open();
+
+                    SqlDataReader dr =
+                        cmd.ExecuteReader();
+
+                    if (dr.Read())
+                    {
+                        Session["AdminId"] =
+                            dr["AdminId"].ToString();
+
+                        Session["AdminName"] =
+                            dr["AdminName"].ToString();
+
+                        return RedirectToAction("Dashboard");
+                    }
+
+                    ViewBag.Error = "Invalid Login";
+                }
             }
             catch (Exception ex)
             {
@@ -72,6 +77,45 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult Dashboard()
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    ViewBag.TotalUsers =
+                        Convert.ToInt32(
+                            new SqlCommand(
+                                "SELECT COUNT(*) FROM Users",
+                                con).ExecuteScalar());
+
+                    ViewBag.TotalPolicies =
+                        Convert.ToInt32(
+                            new SqlCommand(
+                                "SELECT COUNT(*) FROM Policies",
+                                con).ExecuteScalar());
+
+                    ViewBag.TotalClaims =
+                        Convert.ToInt32(
+                            new SqlCommand(
+                                "SELECT COUNT(*) FROM Claims",
+                                con).ExecuteScalar());
+
+                    ViewBag.TotalPayments =
+                        Convert.ToInt32(
+                            new SqlCommand(
+                                "SELECT COUNT(*) FROM Payments",
+                                con).ExecuteScalar());
+                }
+            }
+            catch
+            {
+            }
+
             return View();
         }
 
@@ -79,14 +123,21 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult ManageUsers()
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             DataTable dt = new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(
-                    "SELECT * FROM Users",
-                    con);
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                SqlDataAdapter da =
+                    new SqlDataAdapter(
+                        "SELECT * FROM Users",
+                        con);
 
-            da.Fill(dt);
+                da.Fill(dt);
+            }
 
             return View(dt);
         }
@@ -95,14 +146,21 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult ManagePolicies()
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             DataTable dt = new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(
-                    "SELECT * FROM Policies",
-                    con);
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                SqlDataAdapter da =
+                    new SqlDataAdapter(
+                        "SELECT * FROM Policies",
+                        con);
 
-            da.Fill(dt);
+                da.Fill(dt);
+            }
 
             return View(dt);
         }
@@ -111,14 +169,21 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult ManageClaims()
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             DataTable dt = new DataTable();
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(
-                    "SELECT * FROM Claims",
-                    con);
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                SqlDataAdapter da =
+                    new SqlDataAdapter(
+                        "SELECT * FROM vw_ClaimDetails",
+                        con);
 
-            da.Fill(dt);
+                da.Fill(dt);
+            }
 
             return View(dt);
         }
@@ -127,67 +192,75 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult ApproveClaim(int id)
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             try
             {
-                string query =
-                    "UPDATE Claims SET Status='Approved' WHERE ClaimId=@ClaimId";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        "UPDATE Claims SET Status='Approved' WHERE ClaimId=@ClaimId";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimId",
-                    id);
+                    cmd.Parameters.AddWithValue("@ClaimId", id);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                return RedirectToAction("ManageClaims");
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                TempData["Error"] = ex.Message;
             }
 
-            return View();
+            return RedirectToAction("ManageClaims");
         }
 
         // ================= REJECT CLAIM =================
 
         public ActionResult RejectClaim(int id)
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             try
             {
-                string query =
-                    "UPDATE Claims SET Status='Rejected' WHERE ClaimId=@ClaimId";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        "UPDATE Claims SET Status='Rejected' WHERE ClaimId=@ClaimId";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimId",
-                    id);
+                    cmd.Parameters.AddWithValue("@ClaimId", id);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                return RedirectToAction("ManageClaims");
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                TempData["Error"] = ex.Message;
             }
 
-            return View();
+            return RedirectToAction("ManageClaims");
         }
 
         // ================= SET CLAIM AMOUNT =================
 
         public ActionResult SetClaimAmount(int id)
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             ViewBag.ClaimId = id;
+
             return View();
         }
 
@@ -196,25 +269,34 @@ namespace InsuranceManagementSystem.Controllers
             int ClaimId,
             decimal ClaimAmount)
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             try
             {
-                string query =
-                    "UPDATE Claims SET ClaimAmount=@ClaimAmount WHERE ClaimId=@ClaimId";
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"UPDATE Claims
+                          SET ClaimAmount=@ClaimAmount
+                          WHERE ClaimId=@ClaimId";
 
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimAmount",
-                    ClaimAmount);
+                    cmd.Parameters.AddWithValue(
+                        "@ClaimAmount",
+                        ClaimAmount);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimId",
-                    ClaimId);
+                    cmd.Parameters.AddWithValue(
+                        "@ClaimId",
+                        ClaimId);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+                }
 
                 return RedirectToAction("ManageClaims");
             }
@@ -230,34 +312,41 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult Reports()
         {
+            if (Session["AdminId"] == null)
+                return RedirectToAction("Login");
+
             DataSet ds = new DataSet();
 
             try
             {
-                SqlDataAdapter users =
-                    new SqlDataAdapter(
-                        "SELECT * FROM Users",
-                        con);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    SqlDataAdapter users =
+                        new SqlDataAdapter(
+                            "SELECT * FROM Users",
+                            con);
 
-                SqlDataAdapter policies =
-                    new SqlDataAdapter(
-                        "SELECT * FROM Policies",
-                        con);
+                    SqlDataAdapter policies =
+                        new SqlDataAdapter(
+                            "SELECT * FROM Policies",
+                            con);
 
-                SqlDataAdapter claims =
-                    new SqlDataAdapter(
-                        "SELECT * FROM Claims",
-                        con);
+                    SqlDataAdapter claims =
+                        new SqlDataAdapter(
+                            "SELECT * FROM Claims",
+                            con);
 
-                SqlDataAdapter payments =
-                    new SqlDataAdapter(
-                        "SELECT * FROM Payments",
-                        con);
+                    SqlDataAdapter payments =
+                        new SqlDataAdapter(
+                            "SELECT * FROM Payments",
+                            con);
 
-                users.Fill(ds, "Users");
-                policies.Fill(ds, "Policies");
-                claims.Fill(ds, "Claims");
-                payments.Fill(ds, "Payments");
+                    users.Fill(ds, "Users");
+                    policies.Fill(ds, "Policies");
+                    claims.Fill(ds, "Claims");
+                    payments.Fill(ds, "Payments");
+                }
             }
             catch (Exception ex)
             {

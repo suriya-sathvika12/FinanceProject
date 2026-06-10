@@ -1,23 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.Mvc;
 
 namespace InsuranceManagementSystem.Controllers
 {
     public class ClaimController : Controller
     {
-        SqlConnection con = new SqlConnection(
-            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString);
+        private readonly string connectionString =
+            ConfigurationManager.ConnectionStrings["InsuranceDB"].ConnectionString;
 
         // ================= CREATE CLAIM =================
 
         public ActionResult CreateClaim()
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             return View();
         }
 
@@ -27,6 +27,9 @@ namespace InsuranceManagementSystem.Controllers
             string ClaimReason,
             decimal ClaimAmount)
         {
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
+
             try
             {
                 if (PolicyId <= 0)
@@ -35,7 +38,7 @@ namespace InsuranceManagementSystem.Controllers
                     return View();
                 }
 
-                if (string.IsNullOrEmpty(ClaimReason))
+                if (string.IsNullOrWhiteSpace(ClaimReason))
                 {
                     ViewBag.Error = "Claim Reason Required";
                     return View();
@@ -43,40 +46,79 @@ namespace InsuranceManagementSystem.Controllers
 
                 if (ClaimAmount <= 0)
                 {
-                    ViewBag.Error = "Claim Amount Must Be Greater Than Zero";
+                    ViewBag.Error =
+                        "Claim Amount Must Be Greater Than Zero";
                     return View();
                 }
 
-                SqlCommand cmd =
-                    new SqlCommand("sp_CreateClaim", con);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    // Check Policy Exists
 
-                cmd.CommandType =
-                    CommandType.StoredProcedure;
+                    string checkQuery =
+                        "SELECT COUNT(*) FROM Policies WHERE PolicyId=@PolicyId";
 
-                cmd.Parameters.AddWithValue(
-                    "@PolicyId",
-                    PolicyId);
+                    SqlCommand checkCmd =
+                        new SqlCommand(checkQuery, con);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimReason",
-                    ClaimReason);
+                    checkCmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        PolicyId);
 
-                cmd.Parameters.AddWithValue(
-                    "@ClaimAmount",
-                    ClaimAmount);
+                    con.Open();
 
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
+                    int count =
+                        Convert.ToInt32(
+                            checkCmd.ExecuteScalar());
+
+                    con.Close();
+
+                    if (count == 0)
+                    {
+                        ViewBag.Error =
+                            "Invalid Policy";
+
+                        return View();
+                    }
+
+                    // Create Claim
+
+                    SqlCommand cmd =
+                        new SqlCommand(
+                            "sp_CreateClaim",
+                            con);
+
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyId",
+                        PolicyId);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ClaimReason",
+                        ClaimReason);
+
+                    cmd.Parameters.AddWithValue(
+                        "@ClaimAmount",
+                        ClaimAmount);
+
+                    con.Open();
+
+                    cmd.ExecuteNonQuery();
+                }
 
                 TempData["Success"] =
                     "Claim Submitted Successfully";
 
-                return RedirectToAction("ClaimHistory");
+                return RedirectToAction(
+                    "ClaimHistory");
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                ViewBag.Error =
+                    ex.Message;
             }
 
             return View();
@@ -84,26 +126,55 @@ namespace InsuranceManagementSystem.Controllers
 
         // ================= CLAIM HISTORY =================
 
-        public ActionResult ClaimHistory(int PolicyId)
+        public ActionResult ClaimHistory()
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            SqlCommand cmd =
-                new SqlCommand(
-                    "sp_GetClaimHistory",
-                    con);
+            DataTable dt =
+                new DataTable();
 
-            cmd.CommandType =
-                CommandType.StoredProcedure;
+            try
+            {
+                int userId =
+                    Convert.ToInt32(
+                        Session["UserId"]);
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyId",
-                PolicyId);
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        SELECT
+                            C.ClaimId,
+                            P.PolicyNumber,
+                            C.ClaimReason,
+                            C.ClaimAmount,
+                            C.Status,
+                            C.ClaimDate
+                        FROM Claims C
+                        INNER JOIN Policies P
+                            ON C.PolicyId = P.PolicyId
+                        WHERE P.UserId = @UserId
+                        ORDER BY C.ClaimDate DESC";
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(cmd);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            da.Fill(dt);
+                    cmd.Parameters.AddWithValue(
+                        "@UserId",
+                        userId);
+
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
         }
@@ -112,90 +183,42 @@ namespace InsuranceManagementSystem.Controllers
 
         public ActionResult ClaimDetails(int id)
         {
-            DataTable dt = new DataTable();
+            if (Session["UserId"] == null)
+                return RedirectToAction("Login", "Account");
 
-            string query = @"
-                SELECT *
-                FROM vw_ClaimDetails
-                WHERE ClaimId=@ClaimId";
+            DataTable dt =
+                new DataTable();
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query = @"
+                        SELECT *
+                        FROM vw_ClaimDetails
+                        WHERE ClaimId=@ClaimId";
 
-            cmd.Parameters.AddWithValue(
-                "@ClaimId",
-                id);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            SqlDataAdapter da =
-                new SqlDataAdapter(cmd);
+                    cmd.Parameters.AddWithValue(
+                        "@ClaimId",
+                        id);
 
-            da.Fill(dt);
+                    SqlDataAdapter da =
+                        new SqlDataAdapter(cmd);
+
+                    da.Fill(dt);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error =
+                    ex.Message;
+            }
 
             return View(dt);
-        }
-
-        // ================= APPROVE CLAIM =================
-
-        public ActionResult ApproveClaim(int id)
-        {
-            try
-            {
-                string query = @"
-                    UPDATE Claims
-                    SET Status='Approved'
-                    WHERE ClaimId=@ClaimId";
-
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue(
-                    "@ClaimId",
-                    id);
-
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                return RedirectToAction("ClaimHistory");
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Error = ex.Message;
-            }
-
-            return View();
-        }
-
-        // ================= REJECT CLAIM =================
-
-        public ActionResult RejectClaim(int id)
-        {
-            try
-            {
-                string query = @"
-                    UPDATE Claims
-                    SET Status='Rejected'
-                    WHERE ClaimId=@ClaimId";
-
-                SqlCommand cmd =
-                    new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue(
-                    "@ClaimId",
-                    id);
-
-                con.Open();
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                return RedirectToAction("ClaimHistory");
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Error = ex.Message;
-            }
-
-            return View();
         }
 
         // ================= REMOTE VALIDATION =================
@@ -203,25 +226,40 @@ namespace InsuranceManagementSystem.Controllers
         public JsonResult CheckPolicyNumber(
             string PolicyNumber)
         {
-            string query =
-                "SELECT COUNT(*) FROM Policies WHERE PolicyNumber=@PolicyNumber";
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    string query =
+                        @"SELECT COUNT(*)
+                          FROM Policies
+                          WHERE PolicyNumber=@PolicyNumber";
 
-            SqlCommand cmd =
-                new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-            cmd.Parameters.AddWithValue(
-                "@PolicyNumber",
-                PolicyNumber);
+                    cmd.Parameters.AddWithValue(
+                        "@PolicyNumber",
+                        PolicyNumber);
 
-            con.Open();
+                    con.Open();
 
-            int count =
-                (int)cmd.ExecuteScalar();
+                    int count =
+                        Convert.ToInt32(
+                            cmd.ExecuteScalar());
 
-            con.Close();
-
-            return Json(count > 0,
-                JsonRequestBehavior.AllowGet);
+                    return Json(
+                        count > 0,
+                        JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch
+            {
+                return Json(
+                    false,
+                    JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }
