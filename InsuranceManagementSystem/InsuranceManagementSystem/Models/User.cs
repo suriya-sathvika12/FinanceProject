@@ -19,6 +19,7 @@ namespace InsuranceManagementSystem.Models
         {
             this.Policies = new HashSet<Policy>();
             this.Vehicles = new HashSet<Vehicle>();
+            this.TravelInsurances = new HashSet<TravelInsurance>();
         }
     
         public int UserId { get; set; }
@@ -34,5 +35,7 @@ namespace InsuranceManagementSystem.Models
         public virtual ICollection<Policy> Policies { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Vehicle> Vehicles { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TravelInsurance> TravelInsurances { get; set; }
     }
 }

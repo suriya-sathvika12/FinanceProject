@@ -32,5 +32,6 @@ namespace InsuranceManagementSystem.Models
         public virtual DbSet<Renewal> Renewals { get; set; }
         public virtual DbSet<User> Users { get; set; }
         public virtual DbSet<Vehicle> Vehicles { get; set; }
+        public virtual DbSet<TravelInsurance> TravelInsurances { get; set; }
     }
 }

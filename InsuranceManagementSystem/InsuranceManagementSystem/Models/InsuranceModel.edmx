@@ -14,10 +14,6 @@
           <Property Name="ClaimAmount" Type="decimal" Precision="10" Scale="2" />
           <Property Name="ClaimReason" Type="nvarchar" MaxLength="200" />
           <Property Name="ClaimStatus" Type="nvarchar" MaxLength="50" />
-          <Property Name="ClaimDate" Type="date" />
-          <Property Name="ApprovedAmount" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="ApprovedBy" Type="nvarchar" MaxLength="100" />
-          <Property Name="Remarks" Type="varchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="InsurancePlans">
           <Key>
@@ -26,7 +22,6 @@
           <Property Name="PlanId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="PlanName" Type="nvarchar" MaxLength="100" />
           <Property Name="BasePremium" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="Description" Type="varchar" MaxLength="300" />
         </EntityType>
         <EntityType Name="Payments">
           <Key>
@@ -35,8 +30,6 @@
           <Property Name="PaymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="PolicyId" Type="int" />
           <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="PaymentStatus" Type="nvarchar" MaxLength="50" />
-          <Property Name="PaymentDate" Type="date" />
         </EntityType>
         <EntityType Name="Policies">
           <Key>
@@ -49,19 +42,20 @@
           <Property Name="PremiumAmount" Type="decimal" Precision="10" Scale="2" />
           <Property Name="StartDate" Type="date" />
           <Property Name="EndDate" Type="date" />
-          <Property Name="PolicyStatus" Type="nvarchar" MaxLength="50" />
-          <Property Name="VehicleId" Type="int" />
-          <Property Name="PolicyType" Type="varchar" MaxLength="20" />
         </EntityType>
-        <EntityType Name="Renewals">
+        <EntityType Name="TravelInsurance">
           <Key>
-            <PropertyRef Name="RenewalId" />
+            <PropertyRef Name="TravelId" />
           </Key>
-          <Property Name="RenewalId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="PolicyId" Type="int" />
-          <Property Name="RenewalDate" Type="date" />
-          <Property Name="NewEndDate" Type="date" />
-          <Property Name="RenewalAmount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TravelId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="Destination" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TravelDate" Type="date" Nullable="false" />
+          <Property Name="ReturnDate" Type="date" Nullable="false" />
+          <Property Name="NumberOfTravelers" Type="int" Nullable="false" />
+          <Property Name="PremiumAmount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PolicyNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="PolicyStatus" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Users">
           <Key>
@@ -72,25 +66,8 @@
           <Property Name="Email" Type="nvarchar" MaxLength="100" />
           <Property Name="Password" Type="nvarchar" MaxLength="100" />
           <Property Name="PhoneNumber" Type="nvarchar" MaxLength="15" />
-          <Property Name="Role" Type="nvarchar" MaxLength="50" />
-          <Property Name="Address" Type="varchar" MaxLength="200" />
-          <Property Name="CreatedDate" Type="datetime" />
         </EntityType>
-        <EntityType Name="Vehicles">
-          <Key>
-            <PropertyRef Name="VehicleId" />
-          </Key>
-          <Property Name="VehicleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="UserId" Type="int" />
-          <Property Name="VehicleNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="VehicleType" Type="nvarchar" MaxLength="50" />
-          <Property Name="VehicleModel" Type="nvarchar" MaxLength="100" />
-          <Property Name="Manufacturer" Type="varchar" MaxLength="100" />
-          <Property Name="ManufactureYear" Type="int" />
-          <Property Name="EngineNumber" Type="varchar" MaxLength="50" />
-          <Property Name="ChassisNumber" Type="varchar" MaxLength="50" />
-        </EntityType>
-        <Association Name="FK__Claims__PolicyId__412EB0B6">
+        <Association Name="FK__Claims__PolicyId__6B24EA82">
           <End Role="Policies" Type="Self.Policies" Multiplicity="0..1" />
           <End Role="Claims" Type="Self.Claims" Multiplicity="*" />
           <ReferentialConstraint>
@@ -102,7 +79,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Payments__Policy__3E52440B">
+        <Association Name="FK__Payments__Policy__68487DD7">
           <End Role="Policies" Type="Self.Policies" Multiplicity="0..1" />
           <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
           <ReferentialConstraint>
@@ -114,7 +91,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Policies__PlanId__3B75D760">
+        <Association Name="FK__Policies__PlanId__656C112C">
           <End Role="InsurancePlans" Type="Self.InsurancePlans" Multiplicity="0..1" />
           <End Role="Policies" Type="Self.Policies" Multiplicity="*" />
           <ReferentialConstraint>
@@ -126,7 +103,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Policies__UserId__3A81B327">
+        <Association Name="FK__Policies__UserId__6477ECF3">
           <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
           <End Role="Policies" Type="Self.Policies" Multiplicity="*" />
           <ReferentialConstraint>
@@ -138,39 +115,15 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK__Renewals__Policy__46E78A0C">
-          <End Role="Policies" Type="Self.Policies" Multiplicity="0..1" />
-          <End Role="Renewals" Type="Self.Renewals" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Policies">
-              <PropertyRef Name="PolicyId" />
-            </Principal>
-            <Dependent Role="Renewals">
-              <PropertyRef Name="PolicyId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK__Vehicles__UserId__440B1D61">
-          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
-          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="*" />
+        <Association Name="FK__TravelIns__UserI__6EF57B66">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="TravelInsurance" Type="Self.TravelInsurance" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Users">
               <PropertyRef Name="UserId" />
             </Principal>
-            <Dependent Role="Vehicles">
+            <Dependent Role="TravelInsurance">
               <PropertyRef Name="UserId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Policies_Vehicles">
-          <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="0..1" />
-          <End Role="Policies" Type="Self.Policies" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Vehicles">
-              <PropertyRef Name="VehicleId" />
-            </Principal>
-            <Dependent Role="Policies">
-              <PropertyRef Name="VehicleId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -179,36 +132,27 @@
           <EntitySet Name="InsurancePlans" EntityType="Self.InsurancePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Payments" EntityType="Self.Payments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Policies" EntityType="Self.Policies" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Renewals" EntityType="Self.Renewals" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TravelInsurance" EntityType="Self.TravelInsurance" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Vehicles" EntityType="Self.Vehicles" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK__Claims__PolicyId__412EB0B6" Association="Self.FK__Claims__PolicyId__412EB0B6">
+          <AssociationSet Name="FK__Claims__PolicyId__6B24EA82" Association="Self.FK__Claims__PolicyId__6B24EA82">
             <End Role="Policies" EntitySet="Policies" />
             <End Role="Claims" EntitySet="Claims" />
           </AssociationSet>
-          <AssociationSet Name="FK__Payments__Policy__3E52440B" Association="Self.FK__Payments__Policy__3E52440B">
+          <AssociationSet Name="FK__Payments__Policy__68487DD7" Association="Self.FK__Payments__Policy__68487DD7">
             <End Role="Policies" EntitySet="Policies" />
             <End Role="Payments" EntitySet="Payments" />
           </AssociationSet>
-          <AssociationSet Name="FK__Policies__PlanId__3B75D760" Association="Self.FK__Policies__PlanId__3B75D760">
+          <AssociationSet Name="FK__Policies__PlanId__656C112C" Association="Self.FK__Policies__PlanId__656C112C">
             <End Role="InsurancePlans" EntitySet="InsurancePlans" />
             <End Role="Policies" EntitySet="Policies" />
           </AssociationSet>
-          <AssociationSet Name="FK__Policies__UserId__3A81B327" Association="Self.FK__Policies__UserId__3A81B327">
+          <AssociationSet Name="FK__Policies__UserId__6477ECF3" Association="Self.FK__Policies__UserId__6477ECF3">
             <End Role="Users" EntitySet="Users" />
             <End Role="Policies" EntitySet="Policies" />
           </AssociationSet>
-          <AssociationSet Name="FK__Renewals__Policy__46E78A0C" Association="Self.FK__Renewals__Policy__46E78A0C">
-            <End Role="Policies" EntitySet="Policies" />
-            <End Role="Renewals" EntitySet="Renewals" />
-          </AssociationSet>
-          <AssociationSet Name="FK__Vehicles__UserId__440B1D61" Association="Self.FK__Vehicles__UserId__440B1D61">
+          <AssociationSet Name="FK__TravelIns__UserI__6EF57B66" Association="Self.FK__TravelIns__UserI__6EF57B66">
             <End Role="Users" EntitySet="Users" />
-            <End Role="Vehicles" EntitySet="Vehicles" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Policies_Vehicles" Association="Self.FK_Policies_Vehicles">
-            <End Role="Vehicles" EntitySet="Vehicles" />
-            <End Role="Policies" EntitySet="Policies" />
+            <End Role="TravelInsurance" EntitySet="TravelInsurance" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -297,6 +241,7 @@
           <NavigationProperty Name="Vehicles" Relationship="Self.FK__Vehicles__UserId__440B1D61" FromRole="Users" ToRole="Vehicles" />
           <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TravelInsurances" Relationship="InsuranceManagementDBModel.FK__TravelIns__UserI__6EF57B66" FromRole="User" ToRole="TravelInsurance" />
         </EntityType>
         <EntityType Name="Vehicle">
           <Key>
@@ -422,6 +367,11 @@
             <End Role="Vehicle" EntitySet="Vehicles" />
             <End Role="Policy" EntitySet="Policies" />
           </AssociationSet>
+          <EntitySet Name="TravelInsurances" EntityType="InsuranceManagementDBModel.TravelInsurance" />
+          <AssociationSet Name="FK__TravelIns__UserI__6EF57B66" Association="InsuranceManagementDBModel.FK__TravelIns__UserI__6EF57B66">
+            <End Role="User" EntitySet="Users" />
+            <End Role="TravelInsurance" EntitySet="TravelInsurances" />
+          </AssociationSet>
         </EntityContainer>
         <Association Name="FK_Policies_Vehicles">
           <End Type="InsuranceManagementDBModel.Vehicle" Role="Vehicle" Multiplicity="0..1" />
@@ -435,6 +385,33 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="TravelInsurance">
+          <Key>
+            <PropertyRef Name="TravelId" />
+          </Key>
+          <Property Name="TravelId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="Destination" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TravelDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ReturnDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="NumberOfTravelers" Type="Int32" Nullable="false" />
+          <Property Name="PremiumAmount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="PolicyNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PolicyStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="User" Relationship="InsuranceManagementDBModel.FK__TravelIns__UserI__6EF57B66" FromRole="TravelInsurance" ToRole="User" />
+        </EntityType>
+        <Association Name="FK__TravelIns__UserI__6EF57B66">
+          <End Type="InsuranceManagementDBModel.User" Role="User" Multiplicity="1" />
+          <End Type="InsuranceManagementDBModel.TravelInsurance" Role="TravelInsurance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="TravelInsurance">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -444,22 +421,17 @@
           <EntitySetMapping Name="Claims">
             <EntityTypeMapping TypeName="InsuranceManagementDBModel.Claim">
               <MappingFragment StoreEntitySet="Claims">
-                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
                 <ScalarProperty Name="ClaimId" ColumnName="ClaimId" />
                 <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
                 <ScalarProperty Name="ClaimAmount" ColumnName="ClaimAmount" />
                 <ScalarProperty Name="ClaimReason" ColumnName="ClaimReason" />
                 <ScalarProperty Name="ClaimStatus" ColumnName="ClaimStatus" />
-                <ScalarProperty Name="ClaimDate" ColumnName="ClaimDate" />
-                <ScalarProperty Name="ApprovedAmount" ColumnName="ApprovedAmount" />
-                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
-              </MappingFragment>
+                </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="InsurancePlans">
             <EntityTypeMapping TypeName="InsuranceManagementDBModel.InsurancePlan">
               <MappingFragment StoreEntitySet="InsurancePlans">
-                <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="PlanId" ColumnName="PlanId" />
                 <ScalarProperty Name="PlanName" ColumnName="PlanName" />
                 <ScalarProperty Name="BasePremium" ColumnName="BasePremium" />
@@ -469,19 +441,15 @@
           <EntitySetMapping Name="Payments">
             <EntityTypeMapping TypeName="InsuranceManagementDBModel.Payment">
               <MappingFragment StoreEntitySet="Payments">
-                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
                 <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
                 <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
-                <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Policies">
             <EntityTypeMapping TypeName="InsuranceManagementDBModel.Policy">
               <MappingFragment StoreEntitySet="Policies">
-                <ScalarProperty Name="PolicyType" ColumnName="PolicyType" />
-                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
                 <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
                 <ScalarProperty Name="PolicyNumber" ColumnName="PolicyNumber" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
@@ -489,47 +457,32 @@
                 <ScalarProperty Name="PremiumAmount" ColumnName="PremiumAmount" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
                 <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="PolicyStatus" ColumnName="PolicyStatus" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Renewals">
-            <EntityTypeMapping TypeName="InsuranceManagementDBModel.Renewal">
-              <MappingFragment StoreEntitySet="Renewals">
-                <ScalarProperty Name="RenewalId" ColumnName="RenewalId" />
-                <ScalarProperty Name="PolicyId" ColumnName="PolicyId" />
-                <ScalarProperty Name="RenewalDate" ColumnName="RenewalDate" />
-                <ScalarProperty Name="NewEndDate" ColumnName="NewEndDate" />
-                <ScalarProperty Name="RenewalAmount" ColumnName="RenewalAmount" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Users">
             <EntityTypeMapping TypeName="InsuranceManagementDBModel.User">
               <MappingFragment StoreEntitySet="Users">
-                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="Address" ColumnName="Address" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
                 <ScalarProperty Name="FullName" ColumnName="FullName" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
-                <ScalarProperty Name="Role" ColumnName="Role" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Vehicles">
-            <EntityTypeMapping TypeName="InsuranceManagementDBModel.Vehicle">
-              <MappingFragment StoreEntitySet="Vehicles">
-                <ScalarProperty Name="ChassisNumber" ColumnName="ChassisNumber" />
-                <ScalarProperty Name="EngineNumber" ColumnName="EngineNumber" />
-                <ScalarProperty Name="ManufactureYear" ColumnName="ManufactureYear" />
-                <ScalarProperty Name="Manufacturer" ColumnName="Manufacturer" />
-                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
+          <EntitySetMapping Name="TravelInsurances">
+            <EntityTypeMapping TypeName="InsuranceManagementDBModel.TravelInsurance">
+              <MappingFragment StoreEntitySet="TravelInsurance">
+                <ScalarProperty Name="PolicyStatus" ColumnName="PolicyStatus" />
+                <ScalarProperty Name="PolicyNumber" ColumnName="PolicyNumber" />
+                <ScalarProperty Name="PremiumAmount" ColumnName="PremiumAmount" />
+                <ScalarProperty Name="NumberOfTravelers" ColumnName="NumberOfTravelers" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+                <ScalarProperty Name="TravelDate" ColumnName="TravelDate" />
+                <ScalarProperty Name="Destination" ColumnName="Destination" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="VehicleNumber" ColumnName="VehicleNumber" />
-                <ScalarProperty Name="VehicleType" ColumnName="VehicleType" />
-                <ScalarProperty Name="VehicleModel" ColumnName="VehicleModel" />
+                <ScalarProperty Name="TravelId" ColumnName="TravelId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
