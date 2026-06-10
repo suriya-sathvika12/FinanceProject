@@ -1,0 +1,27 @@
+﻿@model IEnumerable<InsuranceManagementSystem.Models.User>
+
+@{
+    ViewBag.Title = "Users List";
+}
+
+<h2>Users List</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>User ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.UserId</td>
+            <td>@item.FullName</td>
+            <td>@item.Email</td>
+            <td>@item.PhoneNumber</td>
+        </tr>
+    }
+
+</table>
