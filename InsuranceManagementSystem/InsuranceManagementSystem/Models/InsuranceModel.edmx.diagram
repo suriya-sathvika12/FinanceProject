@@ -18,6 +18,7 @@
         <AssociationConnector Association="InsuranceManagementDBModel.FK__Policies__UserId__3A81B327" ManuallyRouted="false" />
         <AssociationConnector Association="InsuranceManagementDBModel.FK__Renewals__Policy__46E78A0C" ManuallyRouted="false" />
         <AssociationConnector Association="InsuranceManagementDBModel.FK__Vehicles__UserId__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="InsuranceManagementDBModel.FK_Policies_Vehicles" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

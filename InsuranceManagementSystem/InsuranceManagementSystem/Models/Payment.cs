@@ -18,6 +18,7 @@ namespace InsuranceManagementSystem.Models
         public Nullable<int> PolicyId { get; set; }
         public Nullable<decimal> Amount { get; set; }
         public string PaymentStatus { get; set; }
+        public Nullable<System.DateTime> PaymentDate { get; set; }
     
         public virtual Policy Policy { get; set; }
     }

@@ -30,6 +30,8 @@ namespace InsuranceManagementSystem.Models
         public Nullable<System.DateTime> StartDate { get; set; }
         public Nullable<System.DateTime> EndDate { get; set; }
         public string PolicyStatus { get; set; }
+        public Nullable<int> VehicleId { get; set; }
+        public string PolicyType { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Claim> Claims { get; set; }
@@ -39,5 +41,6 @@ namespace InsuranceManagementSystem.Models
         public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Renewal> Renewals { get; set; }
+        public virtual Vehicle Vehicle { get; set; }
     }
 }

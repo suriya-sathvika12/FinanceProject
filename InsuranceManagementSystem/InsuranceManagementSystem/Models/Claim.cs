@@ -22,6 +22,7 @@ namespace InsuranceManagementSystem.Models
         public Nullable<System.DateTime> ClaimDate { get; set; }
         public Nullable<decimal> ApprovedAmount { get; set; }
         public string ApprovedBy { get; set; }
+        public string Remarks { get; set; }
     
         public virtual Policy Policy { get; set; }
     }
