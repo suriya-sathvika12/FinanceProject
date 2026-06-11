@@ -1,0 +1,40 @@
+﻿@model InsuranceManagementSystem.Models.Policy
+
+<h2>Create Policy</h2>
+
+@using (Html.BeginForm())
+{
+    <div>
+        Policy Number
+        @Html.TextBoxFor(m => m.PolicyNumber)
+    </div>
+
+    <div>
+        User
+        @Html.DropDownList("UserId")
+    </div>
+
+    <div>
+        Plan
+        @Html.DropDownList("PlanId")
+    </div>
+
+    <div>
+        Premium Amount
+        @Html.TextBoxFor(m => m.PremiumAmount)
+    </div>
+
+    <div>
+        Start Date
+        @Html.TextBoxFor(m => m.StartDate)
+    </div>
+
+    <div>
+        End Date
+        @Html.TextBoxFor(m => m.EndDate)
+    </div>
+
+    <br />
+
+    <input type="submit" value="Save" />
+}

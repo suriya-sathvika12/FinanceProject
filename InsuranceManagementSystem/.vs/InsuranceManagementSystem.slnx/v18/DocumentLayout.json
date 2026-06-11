@@ -1,0 +1,529 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\admin\\pendingclaims.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\admin\\pendingclaims.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\admin\\pendingusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\admin\\pendingusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\payment\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\payment\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\payment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\payment\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\payment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\payment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\payment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\payment\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\controllers\\claimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\claimcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\claim\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\claim\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\claim\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\claim\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\claim\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\claim\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\claim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\claim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\models\\insurancemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\models\\insurancemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\policy\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\policy\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\controllers\\policycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\policycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\policy\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\policy\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\policy\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\policy\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\policy\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\policy\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\policy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\policy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\insurancemanagementsystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\insurancemanagementsystem\\views\\user\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\user\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\insurancemanagementsystem\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\user\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\user\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\user\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\user\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|c:\\users\\girirajs\\downloads\\financeproject\\financeproject\\insurancemanagementsystem\\insurancemanagementsystem\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AA367AF-891C-470E-A650-A860B33E31D1}|InsuranceManagementSystem\\InsuranceManagementSystem.csproj|solutionrelative:insurancemanagementsystem\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PendingClaims.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\PendingClaims.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Admin\\PendingClaims.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\PendingClaims.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Admin\\PendingClaims.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwCIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:43:46.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PendingUsers.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\PendingUsers.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Admin\\PendingUsers.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\PendingUsers.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Admin\\PendingUsers.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:40:20.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Admin\\Index.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:39:53.042Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T05:38:36.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Delete.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Payment\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Delete.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Payment\\Delete.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAuwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:35:07.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Details.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Payment\\Details.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Details.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Payment\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:34:32.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Create.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Payment\\Create.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Create.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Payment\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:34:09.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Index.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Payment\\Index.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Payment\\Index.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Payment\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:33:40.73Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PaymentController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\PaymentController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\PaymentController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\PaymentController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\PaymentController.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAkwEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T05:32:03.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Delete.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Claim\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Delete.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Claim\\Delete.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwC4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:07:59.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Details.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Claim\\Details.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Details.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Claim\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:07:31.319Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Create.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Claim\\Create.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Create.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Claim\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:06:58.538Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Index.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Claim\\Index.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Claim\\Index.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Claim\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T05:04:51.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ClaimController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\ClaimController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\ClaimController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\ClaimController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\ClaimController.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAuwG0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T05:01:39.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Delete.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Policy\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Delete.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Policy\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:56:58.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Details.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Policy\\Details.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Details.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Policy\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:56:35.297Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Edit.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Policy\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Edit.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Policy\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:56:03.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Create.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Policy\\Create.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Create.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Policy\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:55:17.401Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Index.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Policy\\Index.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Policy\\Index.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Policy\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:54:55.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PolicyController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\PolicyController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\PolicyController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\PolicyController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\PolicyController.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAswGsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T04:51:43.448Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:39:08.525Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:37:29.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAgwEQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T04:34:18.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Details.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\User\\Details.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Details.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\User\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:12:48.153Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Delete.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\User\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Delete.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\User\\Delete.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAwDQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:12:05.718Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Edit.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\User\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Edit.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\User\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T04:10:36.593Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Create.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\User\\Create.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Create.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\User\\Create.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T02:03:50.908Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Index.cshtml",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Views\\User\\Index.cshtml",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Views\\User\\Index.cshtml",
+              "RelativeToolTip": "InsuranceManagementSystem\\Views\\User\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T01:58:35.465Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "InsuranceModel.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Models\\InsuranceModel.edmx",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Models\\InsuranceModel.edmx",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Models\\InsuranceModel.edmx [Diagram1]",
+              "RelativeToolTip": "InsuranceManagementSystem\\Models\\InsuranceModel.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-06-10T01:56:45.503Z",
+              "EditorCaption": " [Diagram1]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "InsuranceManagementSystem\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\girirajs\\Downloads\\FinanceProject\\FinanceProject\\InsuranceManagementSystem\\InsuranceManagementSystem\\Controllers\\UserController.cs",
+              "RelativeToolTip": "InsuranceManagementSystem\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAIwJQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T17:44:57.183Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
