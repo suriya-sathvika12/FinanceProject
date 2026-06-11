@@ -6,62 +6,64 @@ namespace InsuranceManagementSystem.Controllers
 {
     public class UserController : Controller
     {
-        InsuranceManagementDBEntities1 db = new InsuranceManagementDBEntities1();
+        InsuranceManagementDBEntities1 db =
+        new InsuranceManagementDBEntities1();
 
-        // GET: User
-        public ActionResult Index()
+
+    public ActionResult Index()
         {
             var users = db.Users.ToList();
 
             return View(users);
         }
-        // GET: User/Create
+
         public ActionResult Create()
         {
-            ViewBag.RoleList = new SelectList(new[]
-            {
-        "Admin",
-        "User"
-    });
+            ViewBag.RoleList =
+                new SelectList(
+                    new[] { "Admin", "User" });
 
             return View();
         }
 
-        // POST: User/Create
         [HttpPost]
         public ActionResult Create(User user)
         {
             if (ModelState.IsValid)
             {
+                user.Status = "Pending";
+
                 db.Users.Add(user);
+
                 db.SaveChanges();
 
                 return RedirectToAction("Index");
             }
 
-            ViewBag.RoleList = new SelectList(new[]
-            {
-        "Admin",
-        "User"
-    });
+            ViewBag.RoleList =
+                new SelectList(
+                    new[] { "Admin", "User" });
 
             return View(user);
         }
-        // GET: User/Edit/5
+
         public ActionResult Edit(int id)
         {
             User user = db.Users.Find(id);
 
-            ViewBag.RoleList = new SelectList(new[]
+            if (user == null)
             {
-        "Admin",
-        "User"
-    });
+                return HttpNotFound();
+            }
+
+            ViewBag.RoleList =
+                new SelectList(
+                    new[] { "Admin", "User" },
+                    user.Role);
 
             return View(user);
         }
 
-        // POST: User/Edit/5
         [HttpPost]
         public ActionResult Edit(User user)
         {
@@ -75,34 +77,90 @@ namespace InsuranceManagementSystem.Controllers
                 return RedirectToAction("Index");
             }
 
+            ViewBag.RoleList =
+                new SelectList(
+                    new[] { "Admin", "User" },
+                    user.Role);
+
             return View(user);
         }
-        // GET: User/Delete/5
+
+        public ActionResult Details(int id)
+        {
+            User user = db.Users.Find(id);
+
+            if (user == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(user);
+        }
+
         public ActionResult Delete(int id)
         {
             User user = db.Users.Find(id);
 
+            if (user == null)
+            {
+                return HttpNotFound();
+            }
+
             return View(user);
         }
 
-        // POST: User/Delete/5
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(int id)
         {
             User user = db.Users.Find(id);
 
-            db.Users.Remove(user);
+            if (user != null)
+            {
+                db.Users.Remove(user);
 
-            db.SaveChanges();
+                db.SaveChanges();
+            }
 
             return RedirectToAction("Index");
         }
-        // GET: User/Details/5
-        public ActionResult Details(int id)
+
+        public ActionResult PendingUsers()
+        {
+            var users = db.Users
+                          .Where(u => u.Status == "Pending")
+                          .ToList();
+
+            return View(users);
+        }
+
+        public ActionResult Approve(int id)
         {
             User user = db.Users.Find(id);
 
-            return View(user);
+            if (user != null)
+            {
+                user.Status = "Approved";
+
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("PendingUsers");
+        }
+
+        public ActionResult Reject(int id)
+        {
+            User user = db.Users.Find(id);
+
+            if (user != null)
+            {
+                user.Status = "Rejected";
+
+                db.SaveChanges();
+            }
+
+            return RedirectToAction("PendingUsers");
         }
     }
+
+
 }

@@ -29,6 +29,7 @@ namespace InsuranceManagementSystem.Models
         public string Role { get; set; }
         public string Address { get; set; }
         public Nullable<System.DateTime> CreatedDate { get; set; }
+        public string Status { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Policy> Policies { get; set; }

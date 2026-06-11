@@ -13,6 +13,7 @@
     <Property Name="ApprovedAmount" Type="Decimal" Precision="10" Scale="2" />
     <Property Name="ApprovedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="Policy" Relationship="Self.FK__Claims__PolicyId__412EB0B6" FromRole="Claims" ToRole="Policies" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="InsurancePlan">
     <Key>
@@ -22,6 +23,7 @@
     <Property Name="PlanName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
     <Property Name="BasePremium" Type="Decimal" Precision="10" Scale="2" />
     <NavigationProperty Name="Policies" Relationship="Self.FK__Policies__PlanId__3B75D760" FromRole="InsurancePlans" ToRole="Policies" />
+    <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
   </EntityType>
   <EntityType Name="Payment">
     <Key>
@@ -32,6 +34,7 @@
     <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" />
     <Property Name="PaymentStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="Policy" Relationship="Self.FK__Payments__Policy__3E52440B" FromRole="Payments" ToRole="Policies" />
+    <Property Name="PaymentDate" Type="DateTime" Precision="0" />
   </EntityType>
   <EntityType Name="Policy">
     <Key>
@@ -50,6 +53,9 @@
     <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__Policy__3E52440B" FromRole="Policies" ToRole="Payments" />
     <NavigationProperty Name="User" Relationship="Self.FK__Policies__UserId__3A81B327" FromRole="Policies" ToRole="Users" />
     <NavigationProperty Name="Renewals" Relationship="Self.FK__Renewals__Policy__46E78A0C" FromRole="Policies" ToRole="Renewals" />
+    <Property Name="VehicleId" Type="Int32" />
+    <Property Name="PolicyType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Vehicle" Relationship="InsuranceManagementDBModel.FK_Policies_Vehicles" FromRole="Policy" ToRole="Vehicle" />
   </EntityType>
   <EntityType Name="Renewal">
     <Key>
@@ -74,6 +80,9 @@
     <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="Policies" Relationship="Self.FK__Policies__UserId__3A81B327" FromRole="Users" ToRole="Policies" />
     <NavigationProperty Name="Vehicles" Relationship="Self.FK__Vehicles__UserId__440B1D61" FromRole="Users" ToRole="Vehicles" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
   </EntityType>
   <EntityType Name="Vehicle">
     <Key>
@@ -85,6 +94,11 @@
     <Property Name="VehicleType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
     <Property Name="VehicleModel" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="User" Relationship="Self.FK__Vehicles__UserId__440B1D61" FromRole="Vehicles" ToRole="Users" />
+    <Property Name="Manufacturer" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ManufactureYear" Type="Int32" />
+    <Property Name="EngineNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ChassisNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Policies" Relationship="InsuranceManagementDBModel.FK_Policies_Vehicles" FromRole="Vehicle" ToRole="Policy" />
   </EntityType>
   <Association Name="FK__Claims__PolicyId__412EB0B6">
     <End Role="Policies" Type="Self.Policy" Multiplicity="0..1" />
@@ -190,5 +204,21 @@
       <End Role="Users" EntitySet="Users" />
       <End Role="Vehicles" EntitySet="Vehicles" />
     </AssociationSet>
+    <AssociationSet Name="FK_Policies_Vehicles" Association="InsuranceManagementDBModel.FK_Policies_Vehicles">
+      <End Role="Vehicle" EntitySet="Vehicles" />
+      <End Role="Policy" EntitySet="Policies" />
+    </AssociationSet>
   </EntityContainer>
+  <Association Name="FK_Policies_Vehicles">
+    <End Type="InsuranceManagementDBModel.Vehicle" Role="Vehicle" Multiplicity="0..1" />
+    <End Type="InsuranceManagementDBModel.Policy" Role="Policy" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Vehicle">
+        <PropertyRef Name="VehicleId" />
+      </Principal>
+      <Dependent Role="Policy">
+        <PropertyRef Name="VehicleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
 </Schema>

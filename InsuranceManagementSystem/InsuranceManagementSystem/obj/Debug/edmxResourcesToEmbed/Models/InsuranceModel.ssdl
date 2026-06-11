@@ -12,6 +12,7 @@
     <Property Name="ClaimDate" Type="date" />
     <Property Name="ApprovedAmount" Type="decimal" Precision="10" Scale="2" />
     <Property Name="ApprovedBy" Type="nvarchar" MaxLength="100" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
   </EntityType>
   <EntityType Name="InsurancePlans">
     <Key>
@@ -20,6 +21,7 @@
     <Property Name="PlanId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="PlanName" Type="nvarchar" MaxLength="100" />
     <Property Name="BasePremium" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="Description" Type="varchar" MaxLength="300" />
   </EntityType>
   <EntityType Name="Payments">
     <Key>
@@ -29,6 +31,7 @@
     <Property Name="PolicyId" Type="int" />
     <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
     <Property Name="PaymentStatus" Type="nvarchar" MaxLength="50" />
+    <Property Name="PaymentDate" Type="date" />
   </EntityType>
   <EntityType Name="Policies">
     <Key>
@@ -42,6 +45,8 @@
     <Property Name="StartDate" Type="date" />
     <Property Name="EndDate" Type="date" />
     <Property Name="PolicyStatus" Type="nvarchar" MaxLength="50" />
+    <Property Name="VehicleId" Type="int" />
+    <Property Name="PolicyType" Type="varchar" MaxLength="20" />
   </EntityType>
   <EntityType Name="Renewals">
     <Key>
@@ -63,6 +68,9 @@
     <Property Name="Password" Type="nvarchar" MaxLength="100" />
     <Property Name="PhoneNumber" Type="nvarchar" MaxLength="15" />
     <Property Name="Role" Type="nvarchar" MaxLength="50" />
+    <Property Name="Address" Type="varchar" MaxLength="200" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" />
   </EntityType>
   <EntityType Name="Vehicles">
     <Key>
@@ -73,6 +81,10 @@
     <Property Name="VehicleNumber" Type="nvarchar" MaxLength="50" />
     <Property Name="VehicleType" Type="nvarchar" MaxLength="50" />
     <Property Name="VehicleModel" Type="nvarchar" MaxLength="100" />
+    <Property Name="Manufacturer" Type="varchar" MaxLength="100" />
+    <Property Name="ManufactureYear" Type="int" />
+    <Property Name="EngineNumber" Type="varchar" MaxLength="50" />
+    <Property Name="ChassisNumber" Type="varchar" MaxLength="50" />
   </EntityType>
   <Association Name="FK__Claims__PolicyId__412EB0B6">
     <End Role="Policies" Type="Self.Policies" Multiplicity="0..1" />
@@ -146,6 +158,18 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <Association Name="FK_Policies_Vehicles">
+    <End Role="Vehicles" Type="Self.Vehicles" Multiplicity="0..1" />
+    <End Role="Policies" Type="Self.Policies" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Vehicles">
+        <PropertyRef Name="VehicleId" />
+      </Principal>
+      <Dependent Role="Policies">
+        <PropertyRef Name="VehicleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <EntityContainer Name="InsuranceManagementDBModelStoreContainer">
     <EntitySet Name="Claims" EntityType="Self.Claims" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="InsurancePlans" EntityType="Self.InsurancePlans" Schema="dbo" store:Type="Tables" />
@@ -177,6 +201,10 @@
     <AssociationSet Name="FK__Vehicles__UserId__440B1D61" Association="Self.FK__Vehicles__UserId__440B1D61">
       <End Role="Users" EntitySet="Users" />
       <End Role="Vehicles" EntitySet="Vehicles" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Policies_Vehicles" Association="Self.FK_Policies_Vehicles">
+      <End Role="Vehicles" EntitySet="Vehicles" />
+      <End Role="Policies" EntitySet="Policies" />
     </AssociationSet>
   </EntityContainer>
 </Schema>

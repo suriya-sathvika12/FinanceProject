@@ -1,0 +1,31 @@
+﻿@model InsuranceManagementSystem.Models.User
+
+<h2>Register</h2>
+
+@using (Html.BeginForm())
+{
+    <div>
+        <label>Full Name</label>
+        @Html.TextBoxFor(m => m.FullName)
+    </div>
+
+    <div>
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email)
+    </div>
+
+    <div>
+        <label>Password</label>
+        @Html.PasswordFor(m => m.Password)
+    </div>
+
+    <div>
+        <label>Phone Number</label>
+        @Html.TextBoxFor(m => m.PhoneNumber)
+    </div>
+
+    <br />
+
+    <input type="submit"
+           value="Register" />
+}
